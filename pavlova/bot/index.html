@@ -4,9 +4,9 @@
 <meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Бюджет-ассистент — Telegram-бот для учёта финансов | Екатерина Павлова</title>
-<meta name="description" content="Telegram-бот для учёта личных финансов и мини-бизнеса: голосовой ввод, несколько валют, Google-таблица с дашбордом. Бесплатно.">
+<meta name="description" content="Telegram-бот для учёта личных финансов и мини-бизнеса: голосовой ввод, несколько валют, Google-таблица с дашбордом. Сейчас бесплатно.">
 <meta property="og:title" content="Бюджет-ассистент — Telegram-бот для учёта финансов | Екатерина Павлова">
-<meta property="og:description" content="Telegram-бот для учёта личных финансов и мини-бизнеса: голосовой ввод, несколько валют, Google-таблица с дашбордом. Бесплатно.">
+<meta property="og:description" content="Telegram-бот для учёта личных финансов и мини-бизнеса: голосовой ввод, несколько валют, Google-таблица с дашбордом. Сейчас бесплатно.">
 <meta property="og:image" content="https://pavlova.fin-academy.net/ekaterina.jpg">
 <meta name="theme-color" content="#1a1b1e">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=PT+Serif:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
@@ -324,10 +324,10 @@ section.mist .feat .f2{background:rgba(48,49,54,.58)!important}
 .mist.svc::before{width:72%;background-size:cover;background-position:50% 30%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 35%);mask-image:linear-gradient(90deg,transparent 0,#000 35%)}
 .mist.svc::after{width:72%;backdrop-filter:none;background:rgba(var(--mr),.74)}
 .mist.svc .wrap{z-index:1}
-.svc-pic{position:absolute;right:24px;top:-30px;width:260px;height:340px;overflow:hidden;z-index:0;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 45%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 70% 70% at 50% 45%,#000 55%,transparent 100%)}
-.svc-pic img{width:100%;height:100%;object-fit:cover;object-position:20% 30%}
-.svc-pic::after{content:"";position:absolute;inset:0;background:rgba(214,198,170,.45);mix-blend-mode:multiply}
-.svc-pic::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(241,240,237,.3)}
+.svc .wrap>*:not(.svc-pic){position:relative;z-index:1}
+.svc-pic{position:absolute;right:0;top:-70px;width:420px;height:480px;z-index:0;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 55%,transparent 100%)}
+.svc-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 10%;opacity:.85}
+.svc-pic::after{content:"";position:absolute;inset:0;background:rgba(241,240,237,.18)}
 @media(max-width:900px){.svc-pic{display:none}}
 @media(max-width:860px){.mist.svc::before{width:100%;-webkit-mask-image:none;mask-image:none}.mist.svc::after{width:100%;background:rgba(var(--mr),.8)}
 .mist.side,.mist.soft{padding-top:420px}.hero.mist.side::before,.hero.mist.side::after{top:64px}
@@ -443,9 +443,9 @@ section.mist .feat .f2{background:rgba(48,49,54,.58)!important}
 <section class="light" id="price">
 <div class="wrap" style="text-align:center;max-width:760px">
 <div class="kicker fade" style="justify-content:center">Стоимость</div>
-<h2 class="fade" style="margin:0 auto 14px">Бот бесплатный</h2>
-<p class="sub fade" style="margin:0 auto 30px">Пользуйтесь ботом и таблицей с дашбордом бесплатно: просто откройте его в Telegram и нажмите «Старт».</p>
-<div class="hero-btns fade" style="justify-content:center;margin:0"><a class="btn btn-blue" href="https://t.me/BudgetAssistantPavlovaBot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.4 13.2l-4.7-1.5c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg>Открыть бота</a></div>
+<h2 class="fade" style="margin:0 auto 14px">Сейчас бесплатно</h2>
+<p class="sub fade" style="margin:0 auto 30px">Я открыла бесплатный доступ для первых пользователей. Подключитесь сейчас и получите мою систему ведения бюджета с планированием и целями — позже бот станет платным.</p>
+<div class="hero-btns fade" style="justify-content:center;margin:0"><a class="btn btn-blue" href="https://t.me/BudgetAssistantPavlovaBot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.4 13.2l-4.7-1.5c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg>Подключиться бесплатно</a></div>
 <p class="note fade">Если хотите выстроить систему личного бюджета вместе со мной, загляните в <a href="../#services">услуги и цены</a>.</p>
 </div></section>
 
