@@ -314,8 +314,8 @@ h2{text-transform:none;font-size:clamp(30px,3.6vw,44px)}
 .mist.left::after{background:linear-gradient(270deg,var(--mc) 0%,rgba(var(--mr),.86) 35%,rgba(var(--mr),.7) 100%)}
 .dark.mist,.club.mist,.hero.mist{--mc:#1a1b1e;--mr:26,27,30}
 .light.mist{--mc:#f1f0ed;--mr:241,240,237}
-.mist.soft::before{width:auto;aspect-ratio:933/1100;background-size:cover;background-position:right top;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%);mask-image:linear-gradient(90deg,transparent 0,#000 9%)}
-.mist.soft::after{width:auto;aspect-ratio:933/1100;backdrop-filter:none;background:linear-gradient(90deg,var(--mc) 0%,rgba(var(--mr),.15) 10%,rgba(var(--mr),.12) 100%)}
+.mist.soft::before{width:auto;top:auto;height:86%;aspect-ratio:850/1100;background-size:cover;background-position:right top;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%),linear-gradient(180deg,transparent 0,#000 14%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 12%),linear-gradient(180deg,transparent 0,#000 14%);mask-composite:intersect}
+.mist.soft::after{width:auto;top:auto;height:86%;aspect-ratio:850/1100;backdrop-filter:none;background:rgba(var(--mr),.12)}
 section.mist .feat a{background:rgba(38,39,43,.62)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.1)}
 section.mist .feat .f2{background:rgba(48,49,54,.58)!important}
 .mist.side::before{width:auto;aspect-ratio:var(--ar);background-size:cover;background-position:right top;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%);mask-image:linear-gradient(90deg,transparent 0,#000 45%)}
