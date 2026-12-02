@@ -408,7 +408,7 @@ def page(title, desc, active, root, body):
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="https://pavlova.fin-academy.net/ekaterina.jpg">
+<meta property="og:image" content="https://pavlova.fin-academy.net/img/og.jpg"><meta property="og:image:width" content="800"><meta property="og:image:height" content="800">
 <meta name="theme-color" content="#1a1b1e">
 {FONTS}
 <style>{CSS}</style>
