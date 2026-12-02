@@ -320,8 +320,8 @@ h2{text-transform:none;font-size:clamp(30px,3.6vw,44px)}
 .mist.left::after{background:linear-gradient(270deg,var(--mc) 0%,rgba(var(--mr),.86) 35%,rgba(var(--mr),.7) 100%)}
 .dark.mist,.club.mist,.hero.mist{--mc:#1a1b1e;--mr:26,27,30}
 .light.mist{--mc:#f1f0ed;--mr:241,240,237}
-.mist.soft::before{width:auto;aspect-ratio:840/1060;background-size:cover;background-position:right top;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40%);mask-image:linear-gradient(90deg,transparent 0,#000 40%)}
-.mist.soft::after{width:auto;aspect-ratio:840/1060;backdrop-filter:none;background:rgba(var(--mr),.3)}
+.mist.soft::before{width:auto;aspect-ratio:813/1100;background-size:cover;background-position:right top;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40%);mask-image:linear-gradient(90deg,transparent 0,#000 40%)}
+.mist.soft::after{width:auto;aspect-ratio:813/1100;backdrop-filter:none;background:rgba(var(--mr),.3)}
 section.mist .feat a{background:rgba(38,39,43,.62)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.1)}
 section.mist .feat .f2{background:rgba(48,49,54,.58)!important}
 .mist.side::before{width:auto;aspect-ratio:var(--ar);background-size:cover;background-position:right top;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%);mask-image:linear-gradient(90deg,transparent 0,#000 45%)}
@@ -334,8 +334,11 @@ section.mist .feat .f2{background:rgba(48,49,54,.58)!important}
 .svc-pic::after{content:"";position:absolute;inset:0;background:rgba(214,198,170,.45);mix-blend-mode:multiply}
 .svc-pic::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(241,240,237,.3)}
 @media(max-width:900px){.svc-pic{display:none}}
-@media(max-width:860px){.mist.side::before,.mist.soft::before,.mist.svc::before{width:100%;height:100%;aspect-ratio:auto;-webkit-mask-image:none;mask-image:none;background-size:cover;background-position:center 20%}
-.mist.side::after,.mist.soft::after,.mist.svc::after{width:100%;height:100%;aspect-ratio:auto;background:rgba(var(--mr),.84)}}
+@media(max-width:860px){.mist.svc::before{width:100%;-webkit-mask-image:none;mask-image:none}.mist.svc::after{width:100%;background:rgba(var(--mr),.8)}
+.mist.side,.mist.soft{padding-top:420px}.hero.mist.side::before,.hero.mist.side::after{top:64px}
+.mist.side::before,.mist.soft::before{width:100%;height:400px;bottom:auto;aspect-ratio:auto;-webkit-mask-image:none;mask-image:none;background-size:cover;background-position:center top}
+.mist.side::after,.mist.soft::after{width:100%;height:400px;bottom:auto;aspect-ratio:auto;background:linear-gradient(180deg,rgba(var(--mr),.15) 40%,var(--mc) 100%)}
+.mist.soft .wrap>*{max-width:none}}
 .mist.svc .price{background:rgba(255,255,255,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-color:rgba(255,255,255,.7)}
 .mist.svc .price.pop{border-color:var(--ink)}
 @media(min-width:861px){.mist.soft .wrap>*{max-width:58%}.mist.soft .feat{grid-template-columns:1fr 1fr}.mist.soft .feat a{min-height:340px;padding:30px}}
@@ -380,7 +383,7 @@ def header(active, root):
 </div></header>'''
 
 def footer():
-    return f'''<section class="dark cta mist side" id="contacts" style="--mist:url(/img/bg3.jpg);--ar:440/540">
+    return f'''<section class="dark cta mist side" id="contacts" style="--mist:url(/img/bg3.jpg);--ar:833/1020">
 
 <div class="wrap fade">
 <div class="kicker" style="justify-content:center">Контакты</div>
@@ -788,7 +791,7 @@ TEST_LEVELS = [
 ]
 import json as _json
 test_body = f'''
-<section class="hero phero mist side" style="--mist:url(/img/bg3.jpg);--ar:440/540">
+<section class="hero phero mist side" style="--mist:url(/img/test.jpg);--ar:440/540">
 <div class="wrap" style="position:relative;z-index:1">
 <div class="eyebrow">Тест · 10 вопросов · 3 минуты</div>
 <h1 style="color:#fff;margin-bottom:22px">Какой у вас уровень финансовой грамотности?</h1>
