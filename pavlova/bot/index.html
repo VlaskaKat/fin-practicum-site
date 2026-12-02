@@ -4,9 +4,9 @@
 <meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Бюджет-ассистент — Telegram-бот для учёта финансов | Екатерина Павлова</title>
-<meta name="description" content="Telegram-бот для учёта личных финансов и мини-бизнеса: голосовой ввод, несколько валют, Google-таблица с дашбордом. Первый месяц бесплатно.">
+<meta name="description" content="Telegram-бот для учёта личных финансов и мини-бизнеса: голосовой ввод, несколько валют, Google-таблица с дашбордом. Бесплатно.">
 <meta property="og:title" content="Бюджет-ассистент — Telegram-бот для учёта финансов | Екатерина Павлова">
-<meta property="og:description" content="Telegram-бот для учёта личных финансов и мини-бизнеса: голосовой ввод, несколько валют, Google-таблица с дашбордом. Первый месяц бесплатно.">
+<meta property="og:description" content="Telegram-бот для учёта личных финансов и мини-бизнеса: голосовой ввод, несколько валют, Google-таблица с дашбордом. Бесплатно.">
 <meta property="og:image" content="https://pavlova.fin-academy.net/ekaterina.jpg">
 <meta name="theme-color" content="#1a1b1e">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=PT+Serif:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
@@ -286,6 +286,7 @@ h2{text-transform:none;font-size:clamp(30px,3.6vw,44px)}
 .club-grid{background:#202125}.club-note{background:rgba(255,255,255,.06);border-radius:2px}
 .eyebrow{border-radius:2px}.pill{border-radius:2px}.phone,.shot{border-radius:20px}
 
+.brand b,.brand span{white-space:nowrap}.nav ul{gap:18px;font-size:14.5px}
 /* главный экран со скошенным фото */
 .hero-main{min-height:100vh;padding:120px 0 80px;display:flex;align-items:center}
 .hero-main .shot-diag{position:absolute;top:0;right:0;bottom:0;width:56%;z-index:0;clip-path:polygon(34% 0,100% 0,100% 100%,0 100%)}
@@ -312,13 +313,49 @@ h2{text-transform:none;font-size:clamp(30px,3.6vw,44px)}
 .mist.left::after{background:linear-gradient(270deg,var(--mc) 0%,rgba(var(--mr),.86) 35%,rgba(var(--mr),.7) 100%)}
 .dark.mist,.club.mist,.hero.mist{--mc:#1a1b1e;--mr:26,27,30}
 .light.mist{--mc:#f1f0ed;--mr:241,240,237}
+.mist.soft::before{width:50%;background-position:center 15%}
+.mist.soft::after{width:50%;backdrop-filter:none;background:linear-gradient(90deg,var(--mc) 0%,rgba(var(--mr),.55) 30%,rgba(var(--mr),.35) 100%)}
+@media(min-width:861px){.mist.soft .wrap>*{max-width:58%}.mist.soft .feat{grid-template-columns:1fr 1fr}.mist.soft .feat a{min-height:340px;padding:30px}}
 @media(max-width:860px){.mist::before,.mist::after{width:100%}.mist::after{background:rgba(var(--mr),.88)}}
+
+.quiz{background:#fff;border:1px solid var(--line);border-radius:4px;padding:44px;min-height:420px}
+@media(max-width:620px){.quiz{padding:26px 20px}}
+.qz-top{display:flex;justify-content:space-between;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:12px}
+.qz-bar{height:3px;background:var(--line);margin-bottom:34px}.qz-bar i{display:block;height:100%;background:var(--cyan);transition:width .4s}
+.qz-q{font-size:clamp(22px,2.6vw,28px);margin-bottom:26px}
+.qz-opts{display:grid;gap:12px}
+.qz-o{display:flex;gap:16px;align-items:center;text-align:left;background:var(--bg);border:1px solid transparent;border-radius:3px;padding:16px 18px;font:500 16.5px/1.45 Onest,sans-serif;color:var(--text);cursor:pointer;transition:border-color .2s,background .2s}
+.qz-o:hover{border-color:var(--ink)}
+.qz-o b{flex:none;width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--ink);font-family:"PT Serif",serif;font-size:15px}
+.qz-o.sel{background:var(--ink);color:#fff}.qz-o.sel b{border-color:var(--cyan);color:var(--cyan)}
+.qz-back{margin-top:22px;background:none;border:0;color:var(--muted);font:500 15px Onest,sans-serif;cursor:pointer}
+.qz-res{text-align:center}
+.qz-score{position:relative;width:170px;height:170px;margin:0 auto 26px}
+.qz-score svg{width:100%;height:100%;transform:rotate(-90deg)}
+.qz-score circle{fill:none;stroke-width:6}.qz-score .t{stroke:var(--line)}.qz-score .v{stroke:var(--cyan);stroke-linecap:round;transition:stroke-dasharray 1s}
+.qz-score div{position:absolute;inset:0;display:grid;place-content:center}
+.qz-score b{font-family:"PT Serif",serif;font-size:52px;line-height:1;color:var(--ink)}.qz-score span{font-size:14px;color:var(--muted)}
+.qz-note{background:var(--bg);border-left:3px solid var(--cyan);padding:20px 22px;margin-bottom:34px;font-size:16px}
+.qz-note b{display:block;margin-bottom:6px}
+.qz-h{font-size:22px;margin-bottom:18px}
+.qz-tips{display:grid;gap:12px;margin-bottom:38px}
+.qz-tips div{display:flex;gap:18px;border-top:1px solid var(--line);padding-top:14px}
+.qz-tips span{font-family:"PT Serif",serif;font-weight:700;color:var(--cyan);font-size:22px;line-height:1.2}
+.qz-tips p{font-size:16px}.qz-tips a{color:var(--ink);font-weight:600}
+.qz-cta{background:var(--ink);color:#fff;padding:36px;border-radius:3px}
+.qz-cta h3{color:#fff;font-size:24px;margin-bottom:10px}.qz-cta p{color:rgba(255,255,255,.75);margin-bottom:16px}
+.qz-cta .qz-hint{color:var(--cyan);font-size:15px;margin-bottom:24px}
+.qz-cta .btn-line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.test-teaser{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;background:var(--ink);color:#fff;padding:44px;border-radius:4px}
+.test-teaser .kicker{color:var(--cyan)}.test-teaser .kicker::before{background:var(--cyan)}
+.test-teaser h3{color:#fff;font-size:clamp(24px,2.6vw,32px);margin-bottom:8px}.test-teaser p{color:rgba(255,255,255,.72)}
+@media(max-width:760px){.test-teaser{grid-template-columns:1fr;padding:30px 24px}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="../"><span class="mark">ЕП</span><span><b>Екатерина Павлова</b><span>Международный финансовый советник</span></span></a>
-<ul><li><a href="../#about">Обо мне</a></li><li><a href="../#services">Услуги</a></li><li><a href="../bot/" class=on>Бюджет-бот</a></li><li><a href="../crypto/">Азы криптовалют</a></li><li><a href="../#club">Финансовый клуб</a></li><li><a href="#contacts">Контакты</a></li></ul>
+<ul><li><a href="../#about">Обо мне</a></li><li><a href="../#services">Услуги</a></li><li><a href="../bot/" class=on>Бюджет-бот</a></li><li><a href="../crypto/">Азы криптовалют</a></li><li><a href="../#club">Финансовый клуб</a></li><li><a href="../test/">Тест</a></li><li><a href="#contacts">Контакты</a></li></ul>
 <div style="display:flex;gap:10px;align-items:center"><a class="btn btn-blue" href="https://t.me/katerinavlaska" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.4 13.2l-4.7-1.5c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg>Записаться</a>
 <button class="burger" aria-label="Меню"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
 </div></header>
@@ -330,7 +367,7 @@ h2{text-transform:none;font-size:clamp(30px,3.6vw,44px)}
 <div class="eyebrow"><img src="bot-avatar.png" alt="">Telegram-бот · @BudgetAssistantPavlovaBot</div>
 <h1 style="color:#fff;text-transform:uppercase;margin-bottom:22px">Бюджет-ассистент</h1>
 <p class="lead">Записывайте траты голосом в любой валюте мира. Бот сам пересчитает их в две ваши валюты и занесёт в Google-таблицу с дашбордом.</p>
-<div class="hero-btns"><a class="btn btn-blue" href="https://t.me/BudgetAssistantPavlovaBot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.4 13.2l-4.7-1.5c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg>Открыть бота</a><a class="btn btn-ghost" href="#price">Стоимость</a></div>
+<div class="hero-btns"><a class="btn btn-blue" href="https://t.me/BudgetAssistantPavlovaBot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.4 13.2l-4.7-1.5c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg>Открыть бота</a><a class="btn btn-ghost" href="#start">Как начать</a></div>
 </div>
 <img class="shot" src="bot-screenshot.jpg" width="660" height="1431" alt="Бюджет-ассистент в Telegram: голосовое сообщение и запись трат в таблицу">
 </div></section>
@@ -354,7 +391,7 @@ h2{text-transform:none;font-size:clamp(30px,3.6vw,44px)}
 <div class="grid g3"><div class="card fade"><div class="ic" style="font-size:22px">🎙</div><h3>Голосом или текстом</h3><p>Скажите или напишите «кофе 5 евро» или «молоко 120, яйца 150, сок 200». Бот сам поймёт статью, посчитает сумму и запишет. Ошиблись? Нажмите «Отменить».</p></div><div class="card fade"><div class="ic" style="font-size:22px">💱</div><h3>Мультивалютность</h3><p>Две ваши валюты: основная и вторая, обычно евро или доллары. Пишите в любой валюте мира, бот пересчитает каждую запись в обе.</p></div><div class="card fade"><div class="ic" style="font-size:22px">📊</div><h3>Таблица и дашборды</h3><p>Своя Google-таблица на вашем Диске: готовый дашборд, отчёты по статьям, бюджет план/факт и мини-урок. Данные лежат одним массивом, можно строить свои отчёты.</p></div><div class="card fade"><div class="ic" style="font-size:22px">👨‍👩‍👧</div><h3>Семейный бюджет</h3><p>Можно добавить несколько человек. Каждый пишет своему ассистенту, а всё попадает в одну общую таблицу.</p></div><div class="card fade"><div class="ic" style="font-size:22px">💼</div><h3>Доходы и расходы бизнеса</h3><p>Свои статьи бизнеса и план по месяцам тоже ведутся через бота. Видно, сколько бизнес приносит на самом деле.</p></div><div class="card fade"><div class="ic" style="font-size:22px">🎯</div><h3>Цели и накопления</h3><p>План по месяцам и главное — годовая цель. Каждый месяц видно, насколько вы приблизились или отстали и что поправить.</p></div></div>
 </div></section>
 
-<section class="light">
+<section class="light" id="start">
 
 <div class="wrap">
 <div class="kicker fade">Как начать</div>
@@ -369,10 +406,10 @@ h2{text-transform:none;font-size:clamp(30px,3.6vw,44px)}
 
 <div class="wrap">
 <div class="kicker fade">Финансовый клуб</div>
-<h2 class="fade">Бот бесплатно в Финансовом клубе Анны и Екатерины</h2>
+<h2 class="fade">Финансовый клуб Анны и Екатерины</h2>
 <p class="sub fade">Закрытое сообщество для тех, кто хочет держать свои финансы в порядке постоянно. Мы рядом, когда меняются законы, санкции и налоги, и когда нужно открыть новый счёт или выбрать инструмент.</p>
 <div class="grid g3">
-<div class="card fade"><div class="ic" style="font-size:22px">🤖</div><h3>Бот-ассистент бесплатно</h3><p>На всё время участия в клубе: ведите бюджет голосом за 5 минут в день.</p></div>
+<div class="card fade"><div class="ic" style="font-size:22px">📅</div><h3>Встречи каждый месяц</h3><p>Разбираем актуальные темы вместе и отвечаем на вопросы вживую.</p></div>
 <div class="card fade"><div class="ic" style="font-size:22px">💬</div><h3>Ответы на вопросы</h3><p>Постоянная помощь в закрытом чате от Анны Чачиной и Екатерины Павловой.</p></div>
 <div class="card fade"><div class="ic" style="font-size:22px">📁</div><h3>Шаблоны и скидка 30%</h3><p>Шаблон бюджета, личного финплана, расчёт пенсионного капитала и скидка 30% на личные консультации.</p></div>
 </div>
@@ -381,15 +418,12 @@ h2{text-transform:none;font-size:clamp(30px,3.6vw,44px)}
 </div></section>
 
 <section class="light" id="price">
-<div class="wrap">
-<div class="kicker fade">Стоимость</div>
-<h2 class="fade">Подписка</h2>
-<p class="sub fade">Первый месяц бесплатно — попробуйте и решите, подходит ли вам.</p>
-<div class="prices p2">
-<div class="price fade"><h3>Месяц</h3><div class="val">€9</div><div class="dur">в месяц</div><p>Бот, Google-таблица с дашбордом, мини-видеоурок и клуб «Финансовая база».</p><a class="btn btn-line" href="https://t.me/BudgetAssistantPavlovaBot" target="_blank" rel="noopener">Начать бесплатно</a></div>
-<div class="price pop fade"><span class="lbl">Выгоднее</span><h3>Год</h3><div class="val">€90</div><div class="dur">за год · 2 месяца в подарок</div><p>Всё то же самое на весь год, без ежемесячных списаний.</p><a class="btn btn-blue" href="https://t.me/BudgetAssistantPavlovaBot" target="_blank" rel="noopener">Открыть бота</a></div>
-</div>
-<p class="note">В подписку входит клуб «Финансовая база»: еженедельные посты, ответы на вопросы и обратная связь по бюджету. Настройка бота и бюджета и другие услуги — на странице <a href="../#services">«Все услуги и цены»</a>.</p>
+<div class="wrap" style="text-align:center;max-width:760px">
+<div class="kicker fade" style="justify-content:center">Стоимость</div>
+<h2 class="fade" style="margin:0 auto 14px">Бот бесплатный</h2>
+<p class="sub fade" style="margin:0 auto 30px">Пользуйтесь ботом и таблицей с дашбордом бесплатно: просто откройте его в Telegram и нажмите «Старт».</p>
+<div class="hero-btns fade" style="justify-content:center;margin:0"><a class="btn btn-blue" href="https://t.me/BudgetAssistantPavlovaBot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.4 13.2l-4.7-1.5c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg>Открыть бота</a></div>
+<p class="note fade">Если хотите, чтобы я лично помогла настроить бота, статьи бюджета и валюты, загляните в <a href="../#services">услуги и цены</a>.</p>
 </div></section>
 
 <section class="dark cta mist" id="contacts" style="--mist:url(/img/bg3.jpg)">

@@ -293,6 +293,7 @@ h2{text-transform:none;font-size:clamp(30px,3.6vw,44px)}
 .club-grid{background:#202125}.club-note{background:rgba(255,255,255,.06);border-radius:2px}
 .eyebrow{border-radius:2px}.pill{border-radius:2px}.phone,.shot{border-radius:20px}
 
+.brand b,.brand span{white-space:nowrap}.nav ul{gap:18px;font-size:14.5px}
 /* главный экран со скошенным фото */
 .hero-main{min-height:100vh;padding:120px 0 80px;display:flex;align-items:center}
 .hero-main .shot-diag{position:absolute;top:0;right:0;bottom:0;width:56%;z-index:0;clip-path:polygon(34% 0,100% 0,100% 100%,0 100%)}
@@ -319,6 +320,9 @@ h2{text-transform:none;font-size:clamp(30px,3.6vw,44px)}
 .mist.left::after{background:linear-gradient(270deg,var(--mc) 0%,rgba(var(--mr),.86) 35%,rgba(var(--mr),.7) 100%)}
 .dark.mist,.club.mist,.hero.mist{--mc:#1a1b1e;--mr:26,27,30}
 .light.mist{--mc:#f1f0ed;--mr:241,240,237}
+.mist.soft::before{width:50%;background-position:center 15%}
+.mist.soft::after{width:50%;backdrop-filter:none;background:linear-gradient(90deg,var(--mc) 0%,rgba(var(--mr),.55) 30%,rgba(var(--mr),.35) 100%)}
+@media(min-width:861px){.mist.soft .wrap>*{max-width:58%}.mist.soft .feat{grid-template-columns:1fr 1fr}.mist.soft .feat a{min-height:340px;padding:30px}}
 @media(max-width:860px){.mist::before,.mist::after{width:100%}.mist::after{background:rgba(var(--mr),.88)}}
 """
 
@@ -350,7 +354,7 @@ def btc_bg(size, top, side, val, delay=0, extra=''):
 
 def header(active, root):
     items = [('index', 'Главная', root), ('about', 'Обо мне', root + '#about'), ('services', 'Услуги', root + '#services'),
-             ('bot', 'Бюджет-бот', root + 'bot/'), ('crypto', 'Азы криптовалют', root + 'crypto/'), ('club', 'Финансовый клуб', root + '#club'), ('contacts', 'Контакты', '#contacts')]
+             ('bot', 'Бюджет-бот', root + 'bot/'), ('crypto', 'Азы криптовалют', root + 'crypto/'), ('club', 'Финансовый клуб', root + '#club'), ('test', 'Тест', root + 'test/'), ('contacts', 'Контакты', '#contacts')]
     lis = ''.join(f'<li><a href="{h}"{" class=on" if k == active else ""}>{t}</a></li>' for k, t, h in items if k != 'index')
     return f'''<header><div class="wrap nav">
 <a class="brand" href="{root}"><span class="mark">ЕП</span><span><b>Екатерина Павлова</b><span>Международный финансовый советник</span></span></a>
@@ -432,7 +436,7 @@ svc_groups = [
   ('Практикум «Путь к финансовой свободе»', 'от €85', 'вместе с Анной Чачиной', 'Личные финансы и инвестиции для резидентов Сербии: 6 модулей с практикой.', 'Подробнее', PRACTICUM, False),
   ('Финансовый клуб', '€33', 'в месяц', 'Закрытый чат с ответами, бот бесплатно, шаблоны, скидка 30%.', 'Подробнее', 'club/', False)]),
  ('Мои продукты', 'Инструменты, которыми можно пользоваться самостоятельно.', [
-  ('Бюджет-ассистент', '€9', 'в месяц или €90 за год', 'Telegram-бот и Google-таблица с дашбордом. Первый месяц бесплатно.', 'Подробнее', 'bot/', False),
+  ('Бюджет-ассистент', 'Бесплатно', 'Telegram-бот', 'Telegram-бот и Google-таблица с дашбордом для учёта доходов и расходов.', 'Подробнее', 'bot/', False),
   ('Курс «Азы криптовалют»', '€390', 'Чёрная пятница: вместо €500, до 30 ноября', 'Живые уроки, тест после каждого урока и поддержка в чате.', 'Подробнее', 'crypto/', False)])]
 
 def svc_card(n, v, d, t, b, href, pop):
@@ -467,7 +471,7 @@ main_body = f'''
 <div class="bio">{"".join(f"<p>{b}</p>" for b in bio)}</div>
 </div></div></section>
 
-<section class="dark mist left" style="--mist:url(/img/bg1.jpg)">
+<section class="dark mist soft" style="--mist:url(/img/bg1.jpg)">
 
 <div class="wrap">
 <div class="kicker fade">Мои продукты</div>
@@ -477,6 +481,9 @@ main_body = f'''
 <a class="f1 fade" href="bot/"><img class="ava" src="bot/bot-avatar.png" alt="" style="width:64px;height:64px"><span class="tag">Telegram-бот</span><h3>Бюджет-ассистент</h3><p>Записываете траты голосом в любой валюте. Бот пересчитает их в две ваши валюты и занесёт в Google-таблицу с дашбордом.</p><span class="more">Подробнее о боте</span><div class="big"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="3"/><path d="M32 14v18l12 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div></a>
 <a class="f2 fade" href="crypto/"><span class="tag">Авторский курс · до 5 человек</span><h3>Азы криптовалют</h3><p>Живые уроки в мини-группе: от блокчейна до первой покупки, своего кошелька и криптовалютной карты.</p><span class="more">Программа курса</span><div class="big">{BTC}</div></a>
 </div></div></section>
+
+<section class="light" style="padding-bottom:0">
+<div class="wrap"><div class="test-teaser fade"><div><div class="kicker">Тест · 3 минуты</div><h3>Проверьте уровень своей финансовой грамотности</h3><p>10 вопросов о бюджете, подушке безопасности и сбережениях — в конце баллы, ваш уровень и личные рекомендации.</p></div><a class="btn btn-blue" href="test/">Пройти тест</a></div></div></section>
 
 <section class="light mist" style="--mist:url(/img/bg2.jpg)">
 <div class="wrap">
@@ -538,7 +545,7 @@ bot_body = f'''
 <div class="eyebrow"><img src="bot-avatar.png" alt="">Telegram-бот · @BudgetAssistantPavlovaBot</div>
 <h1 style="color:#fff;text-transform:uppercase;margin-bottom:22px">Бюджет-ассистент</h1>
 <p class="lead">Записывайте траты голосом в любой валюте мира. Бот сам пересчитает их в две ваши валюты и занесёт в Google-таблицу с дашбордом.</p>
-<div class="hero-btns"><a class="btn btn-blue" href="{BOT}" target="_blank" rel="noopener">{TGSVG}Открыть бота</a><a class="btn btn-ghost" href="#price">Стоимость</a></div>
+<div class="hero-btns"><a class="btn btn-blue" href="{BOT}" target="_blank" rel="noopener">{TGSVG}Открыть бота</a><a class="btn btn-ghost" href="#start">Как начать</a></div>
 </div>
 <img class="shot" src="bot-screenshot.jpg" width="660" height="1431" alt="Бюджет-ассистент в Telegram: голосовое сообщение и запись трат в таблицу">
 </div></section>
@@ -562,7 +569,7 @@ bot_body = f'''
 <div class="grid g3">{''.join(f'<div class="card fade"><div class="ic" style="font-size:22px">{i}</div><h3>{h}</h3><p>{t}</p></div>' for i, h, t in bot_feats)}</div>
 </div></section>
 
-<section class="light">
+<section class="light" id="start">
 
 <div class="wrap">
 <div class="kicker fade">Как начать</div>
@@ -577,10 +584,10 @@ bot_body = f'''
 
 <div class="wrap">
 <div class="kicker fade">Финансовый клуб</div>
-<h2 class="fade">Бот бесплатно в Финансовом клубе Анны и Екатерины</h2>
+<h2 class="fade">Финансовый клуб Анны и Екатерины</h2>
 <p class="sub fade">Закрытое сообщество для тех, кто хочет держать свои финансы в порядке постоянно. Мы рядом, когда меняются законы, санкции и налоги, и когда нужно открыть новый счёт или выбрать инструмент.</p>
 <div class="grid g3">
-<div class="card fade"><div class="ic" style="font-size:22px">🤖</div><h3>Бот-ассистент бесплатно</h3><p>На всё время участия в клубе: ведите бюджет голосом за 5 минут в день.</p></div>
+<div class="card fade"><div class="ic" style="font-size:22px">📅</div><h3>Встречи каждый месяц</h3><p>Разбираем актуальные темы вместе и отвечаем на вопросы вживую.</p></div>
 <div class="card fade"><div class="ic" style="font-size:22px">💬</div><h3>Ответы на вопросы</h3><p>Постоянная помощь в закрытом чате от Анны Чачиной и Екатерины Павловой.</p></div>
 <div class="card fade"><div class="ic" style="font-size:22px">📁</div><h3>Шаблоны и скидка 30%</h3><p>Шаблон бюджета, личного финплана, расчёт пенсионного капитала и скидка 30% на личные консультации.</p></div>
 </div>
@@ -589,15 +596,12 @@ bot_body = f'''
 </div></section>
 
 <section class="light" id="price">
-<div class="wrap">
-<div class="kicker fade">Стоимость</div>
-<h2 class="fade">Подписка</h2>
-<p class="sub fade">Первый месяц бесплатно — попробуйте и решите, подходит ли вам.</p>
-<div class="prices p2">
-<div class="price fade"><h3>Месяц</h3><div class="val">€9</div><div class="dur">в месяц</div><p>Бот, Google-таблица с дашбордом, мини-видеоурок и клуб «Финансовая база».</p><a class="btn btn-line" href="{BOT}" target="_blank" rel="noopener">Начать бесплатно</a></div>
-<div class="price pop fade"><span class="lbl">Выгоднее</span><h3>Год</h3><div class="val">€90</div><div class="dur">за год · 2 месяца в подарок</div><p>Всё то же самое на весь год, без ежемесячных списаний.</p><a class="btn btn-blue" href="{BOT}" target="_blank" rel="noopener">Открыть бота</a></div>
-</div>
-<p class="note">В подписку входит клуб «Финансовая база»: еженедельные посты, ответы на вопросы и обратная связь по бюджету. Настройка бота и бюджета и другие услуги — на странице <a href="../#services">«Все услуги и цены»</a>.</p>
+<div class="wrap" style="text-align:center;max-width:760px">
+<div class="kicker fade" style="justify-content:center">Стоимость</div>
+<h2 class="fade" style="margin:0 auto 14px">Бот бесплатный</h2>
+<p class="sub fade" style="margin:0 auto 30px">Пользуйтесь ботом и таблицей с дашбордом бесплатно: просто откройте его в Telegram и нажмите «Старт».</p>
+<div class="hero-btns fade" style="justify-content:center;margin:0"><a class="btn btn-blue" href="{BOT}" target="_blank" rel="noopener">{TGSVG}Открыть бота</a></div>
+<p class="note fade">Если хотите, чтобы я лично помогла настроить бота, статьи бюджета и валюты, загляните в <a href="../#services">услуги и цены</a>.</p>
 </div></section>
 '''
 
@@ -735,13 +739,125 @@ club_body = f'''
 </div></section>
 '''
 
+# ---------------- TEST ----------------
+TEST_Q = [
+ ('Ведёте ли вы учёт доходов и расходов?', ['Нет, не веду', 'Примерно держу в голове', 'Иногда записываю траты, но нерегулярно', 'Да, регулярно записываю все доходы и расходы'], 'budget'),
+ ('Планируете ли вы свои расходы заранее?', ['Нет, трачу по ситуации', 'Да, на месяц вперёд', 'Да, на 2–3 месяца вперёд', 'Да, у меня есть план на год'], 'plan'),
+ ('Есть ли у вас кредиты?', ['Да, потребительские кредиты или кредитки, платежи больше 30% дохода', 'Да, кредиты или кредитки, платежи до 30% дохода', 'Только ипотека', 'Кредитов нет'], 'credit'),
+ ('Есть ли у вас подушка безопасности?', ['Нет', 'Да, примерно на месяц жизни', 'Да, на 3–6 месяцев', 'Да, на полгода–год и больше'], 'cushion'),
+ ('Как вы думаете, для чего в первую очередь нужна подушка безопасности?', ['На отпуск и крупные покупки', 'На непредвиденные расходы: ремонт, лечение, поломки', 'Просто чтобы были деньги «на всякий случай»', 'Чтобы спокойно жить, пока вы восстанавливаете источник дохода'], 'purpose'),
+ ('Знаете ли вы свою среднегодовую дельту — чистый денежный поток (разницу между доходами и расходами)?', ['Не знаю, что это', 'Слышал(а), но никогда не считал(а)', 'Знаю примерно', 'Знаю точно и отслеживаю её'], 'delta'),
+ ('Откладываете ли вы деньги?', ['Нет, не получается', 'Откладываю то, что остаётся в конце месяца', 'Да, регулярно откладываю фиксированную сумму или 10% дохода', 'У меня есть стратегия: я инвестирую, под каждую цель свой инструмент'], 'save'),
+ ('Где вы храните сбережения?', ['Наличными дома', 'На карте или текущем счёте', 'На депозитах', 'Распределяю: депозиты, брокерский счёт и другие инструменты'], 'store'),
+ ('Думали ли вы, на какой капитал будете жить на пенсии?', ['Нет, рассчитываю на государственную пенсию', 'Думал(а), но не считал(а)', 'Знаю нужную сумму, но ещё не начал(а) копить', 'Знаю сумму и уже инвестирую под эту цель'], 'pension'),
+ ('Есть ли у вас финансовые цели?', ['Нет, живу сегодняшним днём', 'Есть мечты, но без сумм и сроков', 'Есть цели с суммой', 'Есть цели с суммой, сроком и планом, как их достичь'], 'goals'),
+]
+TEST_TIPS = {
+ 'budget': 'Начните с учёта доходов и расходов: без него не видно, куда уходят деньги и сколько реально можно откладывать. Удобно вести учёт голосом в моём бесплатном <a href="../bot/">Бюджет-ассистенте</a>.',
+ 'plan': 'Планируйте расходы хотя бы на 3 месяца вперёд, а крупные траты — на год. Так отпуск, страховки и налоги перестанут быть «внезапными».',
+ 'credit': 'Кредиты съедают ваш денежный поток. Стоит составить план досрочного погашения, начиная с самых дорогих, и не брать новые на потребление.',
+ 'cushion': 'Соберите подушку безопасности минимум на 3–6 месяцев расходов и храните её отдельно от повседневных денег.',
+ 'purpose': 'Главная задача подушки безопасности — дать вам время спокойно восстановить источник дохода, если вы его потеряете. На отпуск и покупки лучше копить отдельно.',
+ 'delta': 'Посчитайте свою среднегодовую дельту — разницу между доходами и расходами за год. Это главная цифра, от которой строится вся стратегия: сколько и куда инвестировать.',
+ 'save': 'Откладывайте в начале месяца, а не то, что осталось: хотя бы 10% дохода сразу после зарплаты. Следующий шаг — свой инструмент под каждую цель.',
+ 'store': 'Деньги на карте и наличными съедает инфляция. Сбережения стоит распределить по инструментам под ваши цели и сроки.',
+ 'pension': 'На государственную пенсию рассчитывать сложно. Посчитайте, какой капитал нужен, чтобы жить на доход от него, и начните инвестировать под эту цель как можно раньше.',
+ 'goals': 'Запишите свои финансовые цели с суммой и сроком. Без этого невозможно подобрать инструменты и понять, сколько нужно откладывать.',
+}
+TEST_LEVELS = [
+ (0, 10, 'Начальный уровень', 'Деньги пока управляют вами, а не вы ими. Хорошая новость: первые шаги дают самый заметный результат, и уже через пару месяцев вы почувствуете разницу.'),
+ (11, 18, 'Базовый уровень', 'Основы у вас есть, но системы пока нет. Не хватает нескольких важных элементов, чтобы деньги начали работать на ваши цели.'),
+ (19, 25, 'Уверенный уровень', 'Вы хорошо управляете своими финансами. Осталось выстроить стратегию и подобрать инструменты так, чтобы капитал рос быстрее.'),
+ (26, 30, 'Продвинутый уровень', 'Отличный результат! У вас есть система. Взгляд со стороны поможет проверить стратегию, налоги и риски и найти, где можно заработать больше.'),
+]
+import json as _json
+test_body = f'''
+<section class="hero phero mist" style="--mist:url(/img/bg2.jpg)">
+<div class="wrap" style="position:relative;z-index:1">
+<div class="eyebrow">Тест · 10 вопросов · 3 минуты</div>
+<h1 style="color:#fff;margin-bottom:22px">Какой у вас уровень финансовой грамотности?</h1>
+<p class="lead" style="max-width:44ch">Ответьте честно на 10 вопросов о бюджете, подушке безопасности и сбережениях. В конце получите баллы, свой уровень и личные рекомендации.</p>
+<div class="hero-btns" style="margin:0"><a class="btn btn-blue" href="#quiz">Пройти тест</a></div>
+</div></section>
+
+<section class="light" id="quiz">
+<div class="wrap" style="max-width:820px">
+<div class="quiz" id="q"></div>
+</div></section>
+<script>
+(function(){{
+var Q={_json.dumps(TEST_Q, ensure_ascii=False)},TIPS={_json.dumps(TEST_TIPS, ensure_ascii=False)},L={_json.dumps(TEST_LEVELS, ensure_ascii=False)};
+var TG="{TG}",box=document.getElementById('q'),ans=[],i=0;
+function esc(t){{return t}}
+function q(){{
+  var it=Q[i],h='<div class="qz-top"><span>Вопрос '+(i+1)+' из '+Q.length+'</span><span>'+Math.round(i/Q.length*100)+'%</span></div><div class="qz-bar"><i style="width:'+(i/Q.length*100)+'%"></i></div><h3 class="qz-q">'+it[0]+'</h3><div class="qz-opts">';
+  it[1].forEach(function(o,k){{h+='<button class="qz-o'+(ans[i]===k?' sel':'')+'" data-k="'+k+'"><b>'+'АБВГ'[k]+'</b><span>'+o+'</span></button>'}});
+  h+='</div>'+(i>0?'<button class="qz-back">← Назад</button>':'');
+  box.innerHTML=h;
+  box.querySelectorAll('.qz-o').forEach(function(b){{b.onclick=function(){{ans[i]=+b.dataset.k;b.classList.add('sel');setTimeout(function(){{i++;i<Q.length?q():res()}},220)}}}});
+  var bk=box.querySelector('.qz-back');if(bk)bk.onclick=function(){{i--;q()}};
+}}
+function res(){{
+  var sc=0,weak=[];
+  ans.forEach(function(a,k){{var p=Q[k][2]==='purpose'?(a===3?3:a===1?1:0):a;sc+=p;if(p<=1&&Q[k][2]!=='purpose')weak.push(Q[k][2])}});
+  var lv=L.filter(function(l){{return sc>=l[0]&&sc<=l[1]}})[0];
+  var h='<div class="qz-res"><div class="qz-score"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="t"/><circle cx="60" cy="60" r="52" class="v" style="stroke-dasharray:'+(326.7*sc/30)+' 400"/></svg><div><b>'+sc+'</b><span>из 30</span></div></div>';
+  h+='<div class="kicker" style="justify-content:center">Ваш результат</div><h2 style="margin:0 auto 12px;text-align:center">'+lv[2]+'</h2><p class="sub" style="margin:0 auto 34px;text-align:center">'+lv[3]+'</p></div>';
+  if(ans[4]!==3)h+='<div class="qz-note"><b>Правильный ответ про подушку безопасности</b>Главная задача подушки — дать вам время спокойно восстановить источник дохода, если вы его потеряете: например, найти новую работу или клиентов. Поэтому её размер считают от ваших ежемесячных расходов: минимум на 3–6 месяцев.</div>';
+  if(weak.length){{h+='<h3 class="qz-h">Что стоит сделать в первую очередь</h3><div class="qz-tips">';weak.slice(0,5).forEach(function(w,k){{h+='<div><span>0'+(k+1)+'</span><p>'+TIPS[w]+'</p></div>'}});h+='</div>'}}
+  h+='<div class="qz-cta"><h3>Сложно разобраться самостоятельно?</h3><p>Финансовые инструменты, налоги, брокеры, подушка и пенсионный капитал — это много решений сразу, и ошибка в любом стоит денег. Приходите на бесплатную встречу-знакомство: за 30 минут разберём ваш результат теста и я подскажу, с чего начать именно вам.</p><p class="qz-hint">Напишите мне в Telegram: «Прошёл(ла) тест, у меня '+sc+' баллов»</p><div class="hero-btns" style="margin:0"><a class="btn btn-blue" href="'+TG+'" target="_blank" rel="noopener">Бесплатная консультация 30 минут</a><button class="btn btn-line qz-again">Пройти заново</button></div></div>';
+  box.innerHTML=h;box.querySelector('.qz-again').onclick=function(){{ans=[];i=0;q();box.scrollIntoView({{behavior:'smooth'}})}};
+  box.scrollIntoView({{behavior:'smooth'}});
+}}
+q();
+}})();
+</script>
+'''
+TEST_CSS = r"""
+.quiz{background:#fff;border:1px solid var(--line);border-radius:4px;padding:44px;min-height:420px}
+@media(max-width:620px){.quiz{padding:26px 20px}}
+.qz-top{display:flex;justify-content:space-between;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:12px}
+.qz-bar{height:3px;background:var(--line);margin-bottom:34px}.qz-bar i{display:block;height:100%;background:var(--cyan);transition:width .4s}
+.qz-q{font-size:clamp(22px,2.6vw,28px);margin-bottom:26px}
+.qz-opts{display:grid;gap:12px}
+.qz-o{display:flex;gap:16px;align-items:center;text-align:left;background:var(--bg);border:1px solid transparent;border-radius:3px;padding:16px 18px;font:500 16.5px/1.45 Onest,sans-serif;color:var(--text);cursor:pointer;transition:border-color .2s,background .2s}
+.qz-o:hover{border-color:var(--ink)}
+.qz-o b{flex:none;width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--ink);font-family:"PT Serif",serif;font-size:15px}
+.qz-o.sel{background:var(--ink);color:#fff}.qz-o.sel b{border-color:var(--cyan);color:var(--cyan)}
+.qz-back{margin-top:22px;background:none;border:0;color:var(--muted);font:500 15px Onest,sans-serif;cursor:pointer}
+.qz-res{text-align:center}
+.qz-score{position:relative;width:170px;height:170px;margin:0 auto 26px}
+.qz-score svg{width:100%;height:100%;transform:rotate(-90deg)}
+.qz-score circle{fill:none;stroke-width:6}.qz-score .t{stroke:var(--line)}.qz-score .v{stroke:var(--cyan);stroke-linecap:round;transition:stroke-dasharray 1s}
+.qz-score div{position:absolute;inset:0;display:grid;place-content:center}
+.qz-score b{font-family:"PT Serif",serif;font-size:52px;line-height:1;color:var(--ink)}.qz-score span{font-size:14px;color:var(--muted)}
+.qz-note{background:var(--bg);border-left:3px solid var(--cyan);padding:20px 22px;margin-bottom:34px;font-size:16px}
+.qz-note b{display:block;margin-bottom:6px}
+.qz-h{font-size:22px;margin-bottom:18px}
+.qz-tips{display:grid;gap:12px;margin-bottom:38px}
+.qz-tips div{display:flex;gap:18px;border-top:1px solid var(--line);padding-top:14px}
+.qz-tips span{font-family:"PT Serif",serif;font-weight:700;color:var(--cyan);font-size:22px;line-height:1.2}
+.qz-tips p{font-size:16px}.qz-tips a{color:var(--ink);font-weight:600}
+.qz-cta{background:var(--ink);color:#fff;padding:36px;border-radius:3px}
+.qz-cta h3{color:#fff;font-size:24px;margin-bottom:10px}.qz-cta p{color:rgba(255,255,255,.75);margin-bottom:16px}
+.qz-cta .qz-hint{color:var(--cyan);font-size:15px;margin-bottom:24px}
+.qz-cta .btn-line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.test-teaser{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;background:var(--ink);color:#fff;padding:44px;border-radius:4px}
+.test-teaser .kicker{color:var(--cyan)}.test-teaser .kicker::before{background:var(--cyan)}
+.test-teaser h3{color:#fff;font-size:clamp(24px,2.6vw,32px);margin-bottom:8px}.test-teaser p{color:rgba(255,255,255,.72)}
+@media(max-width:760px){.test-teaser{grid-template-columns:1fr;padding:30px 24px}}
+"""
+CSS += TEST_CSS
+
 os.makedirs('bot', exist_ok=True)
+os.makedirs('test', exist_ok=True)
 os.makedirs('club', exist_ok=True)
 os.makedirs('crypto', exist_ok=True)
 pages = {
  'index.html': page('Екатерина Павлова — международный финансовый советник', 'Екатерина Павлова, международный финансовый советник. Личные финансы, криптовалюта, налоги, инвестиции. Бесплатная встреча-знакомство 30 минут.', 'index', '', main_body),
- 'bot/index.html': page('Бюджет-ассистент — Telegram-бот для учёта финансов | Екатерина Павлова', 'Telegram-бот для учёта личных финансов и мини-бизнеса: голосовой ввод, несколько валют, Google-таблица с дашбордом. Первый месяц бесплатно.', 'bot', '../', bot_body),
+ 'bot/index.html': page('Бюджет-ассистент — Telegram-бот для учёта финансов | Екатерина Павлова', 'Telegram-бот для учёта личных финансов и мини-бизнеса: голосовой ввод, несколько валют, Google-таблица с дашбордом. Бесплатно.', 'bot', '../', bot_body),
  'crypto/index.html': page('Курс «Азы криптовалют» — мини-группа до 5 человек | Екатерина Павлова', 'Авторский курс Екатерины Павловой: блокчейн, биткоин, безопасность, стейблкоины, налоги. Живые уроки, тест после каждого урока, поддержка в чате, первая покупка и свой кошелёк.', 'crypto', '../', crypto_body),
+ 'test/index.html': page('Тест на финансовую грамотность | Екатерина Павлова', 'Бесплатный тест из 10 вопросов: бюджет, подушка безопасности, сбережения, пенсионный капитал. Узнайте свой уровень финансовой грамотности и получите рекомендации.', 'test', '../', test_body),
  'club/index.html': page('Финансовый клуб Анны Чачиной и Екатерины Павловой', 'Закрытое сообщество для русскоязычных резидентов Сербии: ответы на вопросы, модельные портфели, налоги и санкции, встречи каждый месяц, бот-ассистент бесплатно. €33 в месяц.', 'club', '../', club_body),
 }
 for path, html in pages.items():

@@ -286,6 +286,7 @@ h2{text-transform:none;font-size:clamp(30px,3.6vw,44px)}
 .club-grid{background:#202125}.club-note{background:rgba(255,255,255,.06);border-radius:2px}
 .eyebrow{border-radius:2px}.pill{border-radius:2px}.phone,.shot{border-radius:20px}
 
+.brand b,.brand span{white-space:nowrap}.nav ul{gap:18px;font-size:14.5px}
 /* главный экран со скошенным фото */
 .hero-main{min-height:100vh;padding:120px 0 80px;display:flex;align-items:center}
 .hero-main .shot-diag{position:absolute;top:0;right:0;bottom:0;width:56%;z-index:0;clip-path:polygon(34% 0,100% 0,100% 100%,0 100%)}
@@ -312,13 +313,49 @@ h2{text-transform:none;font-size:clamp(30px,3.6vw,44px)}
 .mist.left::after{background:linear-gradient(270deg,var(--mc) 0%,rgba(var(--mr),.86) 35%,rgba(var(--mr),.7) 100%)}
 .dark.mist,.club.mist,.hero.mist{--mc:#1a1b1e;--mr:26,27,30}
 .light.mist{--mc:#f1f0ed;--mr:241,240,237}
+.mist.soft::before{width:50%;background-position:center 15%}
+.mist.soft::after{width:50%;backdrop-filter:none;background:linear-gradient(90deg,var(--mc) 0%,rgba(var(--mr),.55) 30%,rgba(var(--mr),.35) 100%)}
+@media(min-width:861px){.mist.soft .wrap>*{max-width:58%}.mist.soft .feat{grid-template-columns:1fr 1fr}.mist.soft .feat a{min-height:340px;padding:30px}}
 @media(max-width:860px){.mist::before,.mist::after{width:100%}.mist::after{background:rgba(var(--mr),.88)}}
+
+.quiz{background:#fff;border:1px solid var(--line);border-radius:4px;padding:44px;min-height:420px}
+@media(max-width:620px){.quiz{padding:26px 20px}}
+.qz-top{display:flex;justify-content:space-between;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:12px}
+.qz-bar{height:3px;background:var(--line);margin-bottom:34px}.qz-bar i{display:block;height:100%;background:var(--cyan);transition:width .4s}
+.qz-q{font-size:clamp(22px,2.6vw,28px);margin-bottom:26px}
+.qz-opts{display:grid;gap:12px}
+.qz-o{display:flex;gap:16px;align-items:center;text-align:left;background:var(--bg);border:1px solid transparent;border-radius:3px;padding:16px 18px;font:500 16.5px/1.45 Onest,sans-serif;color:var(--text);cursor:pointer;transition:border-color .2s,background .2s}
+.qz-o:hover{border-color:var(--ink)}
+.qz-o b{flex:none;width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--ink);font-family:"PT Serif",serif;font-size:15px}
+.qz-o.sel{background:var(--ink);color:#fff}.qz-o.sel b{border-color:var(--cyan);color:var(--cyan)}
+.qz-back{margin-top:22px;background:none;border:0;color:var(--muted);font:500 15px Onest,sans-serif;cursor:pointer}
+.qz-res{text-align:center}
+.qz-score{position:relative;width:170px;height:170px;margin:0 auto 26px}
+.qz-score svg{width:100%;height:100%;transform:rotate(-90deg)}
+.qz-score circle{fill:none;stroke-width:6}.qz-score .t{stroke:var(--line)}.qz-score .v{stroke:var(--cyan);stroke-linecap:round;transition:stroke-dasharray 1s}
+.qz-score div{position:absolute;inset:0;display:grid;place-content:center}
+.qz-score b{font-family:"PT Serif",serif;font-size:52px;line-height:1;color:var(--ink)}.qz-score span{font-size:14px;color:var(--muted)}
+.qz-note{background:var(--bg);border-left:3px solid var(--cyan);padding:20px 22px;margin-bottom:34px;font-size:16px}
+.qz-note b{display:block;margin-bottom:6px}
+.qz-h{font-size:22px;margin-bottom:18px}
+.qz-tips{display:grid;gap:12px;margin-bottom:38px}
+.qz-tips div{display:flex;gap:18px;border-top:1px solid var(--line);padding-top:14px}
+.qz-tips span{font-family:"PT Serif",serif;font-weight:700;color:var(--cyan);font-size:22px;line-height:1.2}
+.qz-tips p{font-size:16px}.qz-tips a{color:var(--ink);font-weight:600}
+.qz-cta{background:var(--ink);color:#fff;padding:36px;border-radius:3px}
+.qz-cta h3{color:#fff;font-size:24px;margin-bottom:10px}.qz-cta p{color:rgba(255,255,255,.75);margin-bottom:16px}
+.qz-cta .qz-hint{color:var(--cyan);font-size:15px;margin-bottom:24px}
+.qz-cta .btn-line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.test-teaser{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;background:var(--ink);color:#fff;padding:44px;border-radius:4px}
+.test-teaser .kicker{color:var(--cyan)}.test-teaser .kicker::before{background:var(--cyan)}
+.test-teaser h3{color:#fff;font-size:clamp(24px,2.6vw,32px);margin-bottom:8px}.test-teaser p{color:rgba(255,255,255,.72)}
+@media(max-width:760px){.test-teaser{grid-template-columns:1fr;padding:30px 24px}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href=""><span class="mark">ЕП</span><span><b>Екатерина Павлова</b><span>Международный финансовый советник</span></span></a>
-<ul><li><a href="#about">Обо мне</a></li><li><a href="#services">Услуги</a></li><li><a href="bot/">Бюджет-бот</a></li><li><a href="crypto/">Азы криптовалют</a></li><li><a href="#club">Финансовый клуб</a></li><li><a href="#contacts">Контакты</a></li></ul>
+<ul><li><a href="#about">Обо мне</a></li><li><a href="#services">Услуги</a></li><li><a href="bot/">Бюджет-бот</a></li><li><a href="crypto/">Азы криптовалют</a></li><li><a href="#club">Финансовый клуб</a></li><li><a href="test/">Тест</a></li><li><a href="#contacts">Контакты</a></li></ul>
 <div style="display:flex;gap:10px;align-items:center"><a class="btn btn-blue" href="https://t.me/katerinavlaska" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.4 13.2l-4.7-1.5c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg>Записаться</a>
 <button class="burger" aria-label="Меню"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
 </div></header>
@@ -344,7 +381,7 @@ h2{text-transform:none;font-size:clamp(30px,3.6vw,44px)}
 <div class="bio"><p>Более 25 лет в корпоративных финансах, последние 15 лет на руководящих должностях в крупных корпорациях (X5 Retail Group, Glencore)</p><p>Дипломированный специалист по личным финансам и международному финансовому планированию</p><p>Высшая школа финансового директора — диплом «Финансовый директор»; Logic Planning Group (США) — финансовое планирование и страхование</p><p>Эксперт в сфере криптовалют: создаю безопасные стратегии для роста капитала, автор курса «Азы криптовалют»</p><p>Сооснователь клуба «Денежный поток» и практикума «Путь к финансовой свободе», создатель Telegram-бота «Бюджет с Павловой» для учёта финансов</p><p>Работаю с клиентами по всему миру, помогаю создавать пассивный доход и достигать финансовых целей</p><p>Больше 50 клиентов уже понимают свои финансы и идут к своим целям</p><p>Инвестор, мама двоих подростков</p></div>
 </div></div></section>
 
-<section class="dark mist left" style="--mist:url(/img/bg1.jpg)">
+<section class="dark mist soft" style="--mist:url(/img/bg1.jpg)">
 
 <div class="wrap">
 <div class="kicker fade">Мои продукты</div>
@@ -354,6 +391,9 @@ h2{text-transform:none;font-size:clamp(30px,3.6vw,44px)}
 <a class="f1 fade" href="bot/"><img class="ava" src="bot/bot-avatar.png" alt="" style="width:64px;height:64px"><span class="tag">Telegram-бот</span><h3>Бюджет-ассистент</h3><p>Записываете траты голосом в любой валюте. Бот пересчитает их в две ваши валюты и занесёт в Google-таблицу с дашбордом.</p><span class="more">Подробнее о боте</span><div class="big"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="3"/><path d="M32 14v18l12 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div></a>
 <a class="f2 fade" href="crypto/"><span class="tag">Авторский курс · до 5 человек</span><h3>Азы криптовалют</h3><p>Живые уроки в мини-группе: от блокчейна до первой покупки, своего кошелька и криптовалютной карты.</p><span class="more">Программа курса</span><div class="big"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M46.1 27.4c.6-4.3-2.6-6.6-7.1-8.1l1.5-5.8-3.5-.9-1.4 5.7c-.9-.2-1.9-.5-2.8-.7l1.4-5.7-3.5-.9-1.5 5.8c-.8-.2-1.5-.3-2.2-.5l-4.9-1.2-.9 3.8s2.6.6 2.6.6c1.4.4 1.7 1.3 1.6 2l-1.7 6.7c.1 0 .2.1.4.1l-.4-.1-2.3 9.4c-.2.4-.6 1.1-1.6.8 0 0-2.6-.6-2.6-.6l-1.8 4 4.6 1.2c.9.2 1.7.4 2.5.6l-1.5 5.9 3.5.9 1.5-5.8c1 .3 1.9.5 2.8.7l-1.4 5.8 3.5.9 1.5-5.9c6 1.1 10.5.7 12.4-4.8 1.5-4.4-.1-6.9-3.2-8.6 2.3-.5 4-2 4.5-5.1zm-8 11.2c-1.1 4.4-8.4 2-10.8 1.4l1.9-7.7c2.4.6 10 1.8 8.9 6.3zm1.1-11.3c-1 4-7.1 2-9.1 1.5l1.7-7c2 .5 8.4 1.4 7.4 5.5z"/></svg></div></a>
 </div></div></section>
+
+<section class="light" style="padding-bottom:0">
+<div class="wrap"><div class="test-teaser fade"><div><div class="kicker">Тест · 3 минуты</div><h3>Проверьте уровень своей финансовой грамотности</h3><p>10 вопросов о бюджете, подушке безопасности и сбережениях — в конце баллы, ваш уровень и личные рекомендации.</p></div><a class="btn btn-blue" href="test/">Пройти тест</a></div></div></section>
 
 <section class="light mist" style="--mist:url(/img/bg2.jpg)">
 <div class="wrap">
@@ -389,7 +429,7 @@ h2{text-transform:none;font-size:clamp(30px,3.6vw,44px)}
 <h3>Финансовый клуб</h3><div class="val">€33</div><div class="dur">в месяц</div><p>Закрытый чат с ответами, бот бесплатно, шаблоны, скидка 30%.</p>
 <a class="btn btn-line" href="club/">Подробнее</a></div></div><h3 class="fade grp">Мои продукты</h3><p class="sub fade" style="margin-bottom:26px">Инструменты, которыми можно пользоваться самостоятельно.</p>
 <div class="prices p4"><div class="price fade">
-<img class="ava" src="bot/bot-avatar.png" alt=""><h3>Бюджет-ассистент</h3><div class="val">€9</div><div class="dur">в месяц или €90 за год</div><p>Telegram-бот и Google-таблица с дашбордом. Первый месяц бесплатно.</p>
+<img class="ava" src="bot/bot-avatar.png" alt=""><h3>Бюджет-ассистент</h3><div class="val">Бесплатно</div><div class="dur">Telegram-бот</div><p>Telegram-бот и Google-таблица с дашбордом для учёта доходов и расходов.</p>
 <a class="btn btn-line" href="bot/">Подробнее</a></div><div class="price fade">
 <h3>Курс «Азы криптовалют»</h3><div class="val">€390</div><div class="dur">Чёрная пятница: вместо €500, до 30 ноября</div><p>Живые уроки, тест после каждого урока и поддержка в чате.</p>
 <a class="btn btn-line" href="crypto/">Подробнее</a></div></div>

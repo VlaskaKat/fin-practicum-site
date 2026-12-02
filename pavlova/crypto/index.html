@@ -286,6 +286,7 @@ h2{text-transform:none;font-size:clamp(30px,3.6vw,44px)}
 .club-grid{background:#202125}.club-note{background:rgba(255,255,255,.06);border-radius:2px}
 .eyebrow{border-radius:2px}.pill{border-radius:2px}.phone,.shot{border-radius:20px}
 
+.brand b,.brand span{white-space:nowrap}.nav ul{gap:18px;font-size:14.5px}
 /* главный экран со скошенным фото */
 .hero-main{min-height:100vh;padding:120px 0 80px;display:flex;align-items:center}
 .hero-main .shot-diag{position:absolute;top:0;right:0;bottom:0;width:56%;z-index:0;clip-path:polygon(34% 0,100% 0,100% 100%,0 100%)}
@@ -312,13 +313,49 @@ h2{text-transform:none;font-size:clamp(30px,3.6vw,44px)}
 .mist.left::after{background:linear-gradient(270deg,var(--mc) 0%,rgba(var(--mr),.86) 35%,rgba(var(--mr),.7) 100%)}
 .dark.mist,.club.mist,.hero.mist{--mc:#1a1b1e;--mr:26,27,30}
 .light.mist{--mc:#f1f0ed;--mr:241,240,237}
+.mist.soft::before{width:50%;background-position:center 15%}
+.mist.soft::after{width:50%;backdrop-filter:none;background:linear-gradient(90deg,var(--mc) 0%,rgba(var(--mr),.55) 30%,rgba(var(--mr),.35) 100%)}
+@media(min-width:861px){.mist.soft .wrap>*{max-width:58%}.mist.soft .feat{grid-template-columns:1fr 1fr}.mist.soft .feat a{min-height:340px;padding:30px}}
 @media(max-width:860px){.mist::before,.mist::after{width:100%}.mist::after{background:rgba(var(--mr),.88)}}
+
+.quiz{background:#fff;border:1px solid var(--line);border-radius:4px;padding:44px;min-height:420px}
+@media(max-width:620px){.quiz{padding:26px 20px}}
+.qz-top{display:flex;justify-content:space-between;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:12px}
+.qz-bar{height:3px;background:var(--line);margin-bottom:34px}.qz-bar i{display:block;height:100%;background:var(--cyan);transition:width .4s}
+.qz-q{font-size:clamp(22px,2.6vw,28px);margin-bottom:26px}
+.qz-opts{display:grid;gap:12px}
+.qz-o{display:flex;gap:16px;align-items:center;text-align:left;background:var(--bg);border:1px solid transparent;border-radius:3px;padding:16px 18px;font:500 16.5px/1.45 Onest,sans-serif;color:var(--text);cursor:pointer;transition:border-color .2s,background .2s}
+.qz-o:hover{border-color:var(--ink)}
+.qz-o b{flex:none;width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--ink);font-family:"PT Serif",serif;font-size:15px}
+.qz-o.sel{background:var(--ink);color:#fff}.qz-o.sel b{border-color:var(--cyan);color:var(--cyan)}
+.qz-back{margin-top:22px;background:none;border:0;color:var(--muted);font:500 15px Onest,sans-serif;cursor:pointer}
+.qz-res{text-align:center}
+.qz-score{position:relative;width:170px;height:170px;margin:0 auto 26px}
+.qz-score svg{width:100%;height:100%;transform:rotate(-90deg)}
+.qz-score circle{fill:none;stroke-width:6}.qz-score .t{stroke:var(--line)}.qz-score .v{stroke:var(--cyan);stroke-linecap:round;transition:stroke-dasharray 1s}
+.qz-score div{position:absolute;inset:0;display:grid;place-content:center}
+.qz-score b{font-family:"PT Serif",serif;font-size:52px;line-height:1;color:var(--ink)}.qz-score span{font-size:14px;color:var(--muted)}
+.qz-note{background:var(--bg);border-left:3px solid var(--cyan);padding:20px 22px;margin-bottom:34px;font-size:16px}
+.qz-note b{display:block;margin-bottom:6px}
+.qz-h{font-size:22px;margin-bottom:18px}
+.qz-tips{display:grid;gap:12px;margin-bottom:38px}
+.qz-tips div{display:flex;gap:18px;border-top:1px solid var(--line);padding-top:14px}
+.qz-tips span{font-family:"PT Serif",serif;font-weight:700;color:var(--cyan);font-size:22px;line-height:1.2}
+.qz-tips p{font-size:16px}.qz-tips a{color:var(--ink);font-weight:600}
+.qz-cta{background:var(--ink);color:#fff;padding:36px;border-radius:3px}
+.qz-cta h3{color:#fff;font-size:24px;margin-bottom:10px}.qz-cta p{color:rgba(255,255,255,.75);margin-bottom:16px}
+.qz-cta .qz-hint{color:var(--cyan);font-size:15px;margin-bottom:24px}
+.qz-cta .btn-line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.test-teaser{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;background:var(--ink);color:#fff;padding:44px;border-radius:4px}
+.test-teaser .kicker{color:var(--cyan)}.test-teaser .kicker::before{background:var(--cyan)}
+.test-teaser h3{color:#fff;font-size:clamp(24px,2.6vw,32px);margin-bottom:8px}.test-teaser p{color:rgba(255,255,255,.72)}
+@media(max-width:760px){.test-teaser{grid-template-columns:1fr;padding:30px 24px}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="../"><span class="mark">ЕП</span><span><b>Екатерина Павлова</b><span>Международный финансовый советник</span></span></a>
-<ul><li><a href="../#about">Обо мне</a></li><li><a href="../#services">Услуги</a></li><li><a href="../bot/">Бюджет-бот</a></li><li><a href="../crypto/" class=on>Азы криптовалют</a></li><li><a href="../#club">Финансовый клуб</a></li><li><a href="#contacts">Контакты</a></li></ul>
+<ul><li><a href="../#about">Обо мне</a></li><li><a href="../#services">Услуги</a></li><li><a href="../bot/">Бюджет-бот</a></li><li><a href="../crypto/" class=on>Азы криптовалют</a></li><li><a href="../#club">Финансовый клуб</a></li><li><a href="../test/">Тест</a></li><li><a href="#contacts">Контакты</a></li></ul>
 <div style="display:flex;gap:10px;align-items:center"><a class="btn btn-blue" href="https://t.me/katerinavlaska" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.4 13.2l-4.7-1.5c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg>Записаться</a>
 <button class="burger" aria-label="Меню"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
 </div></header>
