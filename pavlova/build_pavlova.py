@@ -320,12 +320,13 @@ h2{text-transform:none;font-size:clamp(30px,3.6vw,44px)}
 .mist.left::after{background:linear-gradient(270deg,var(--mc) 0%,rgba(var(--mr),.86) 35%,rgba(var(--mr),.7) 100%)}
 .dark.mist,.club.mist,.hero.mist{--mc:#1a1b1e;--mr:26,27,30}
 .light.mist{--mc:#f1f0ed;--mr:241,240,237}
-.mist.soft::before{width:auto;aspect-ratio:813/1100;background-size:cover;background-position:right top;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40%);mask-image:linear-gradient(90deg,transparent 0,#000 40%)}
-.mist.soft::after{width:auto;aspect-ratio:813/1100;backdrop-filter:none;background:rgba(var(--mr),.3)}
+.mist.soft::before{width:auto;aspect-ratio:933/1100;background-size:cover;background-position:right top;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%);mask-image:linear-gradient(90deg,transparent 0,#000 16%)}
+.mist.soft::after{width:auto;aspect-ratio:933/1100;backdrop-filter:none;background:linear-gradient(90deg,var(--mc) 0%,rgba(var(--mr),.25) 18%,rgba(var(--mr),.2) 100%)}
 section.mist .feat a{background:rgba(38,39,43,.62)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.1)}
 section.mist .feat .f2{background:rgba(48,49,54,.58)!important}
 .mist.side::before{width:auto;aspect-ratio:var(--ar);background-size:cover;background-position:right top;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%);mask-image:linear-gradient(90deg,transparent 0,#000 45%)}
 .mist.side::after{width:auto;aspect-ratio:var(--ar);backdrop-filter:none;background:rgba(var(--mr),.35)}
+#contacts{padding:130px 0}
 .mist.svc::before{width:72%;background-size:cover;background-position:50% 30%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 35%);mask-image:linear-gradient(90deg,transparent 0,#000 35%)}
 .mist.svc::after{width:72%;backdrop-filter:none;background:rgba(var(--mr),.74)}
 .mist.svc .wrap{z-index:1}
@@ -383,7 +384,7 @@ def header(active, root):
 </div></header>'''
 
 def footer():
-    return f'''<section class="dark cta mist side" id="contacts" style="--mist:url(/img/bg3.jpg);--ar:833/1020">
+    return f'''<section class="dark cta mist side" id="contacts" data-x="1" style="--mist:url(/img/bg3.jpg);--ar:833/1130">
 
 <div class="wrap fade">
 <div class="kicker" style="justify-content:center">Контакты</div>
@@ -502,7 +503,7 @@ main_body = f'''
 </div></div></section>
 
 <section class="light" style="padding-bottom:0">
-<div class="wrap"><div class="test-teaser fade"><div><div class="kicker">Тест · 3 минуты</div><h3>Проверьте уровень своей финансовой грамотности</h3><p>10 вопросов о бюджете, подушке безопасности и сбережениях — в конце баллы, ваш уровень и личные рекомендации.</p></div><a class="btn btn-blue" href="test/">Пройти тест</a></div></div></section>
+<div class="wrap"><div class="test-teaser fade"><div><div class="kicker">Тест · 3 минуты</div><h3>Проверьте уровень своей финансовой грамотности</h3><p>10 вопросов о бюджете, подушке безопасности и сбережениях — в конце баллы, ваш уровень и личные рекомендации.</p><a class="btn btn-blue" href="test/">Пройти тест</a></div></div></div></section>
 
 <section class="light">
 <div class="wrap">
@@ -766,7 +767,7 @@ TEST_Q = [
  ('Есть ли у вас подушка безопасности?', ['Нет', 'Да, примерно на месяц жизни', 'Да, на 3–6 месяцев', 'Да, на полгода–год и больше'], 'cushion'),
  ('Как вы думаете, для чего в первую очередь нужна подушка безопасности?', ['Чтобы было на что поехать в отпуск или сделать крупную покупку', 'На непредвиденные расходы: болезнь, ремонт, поломка машины', 'Чтобы спокойно жить несколько месяцев, если останусь без дохода, пока ищу новую работу или клиентов', 'Не знаю, у меня её нет'], 'purpose'),
  ('Знаете ли вы свою среднегодовую дельту — чистый денежный поток (разницу между доходами и расходами)?', ['Не знаю, что это', 'Слышал(а), но никогда не считал(а)', 'Знаю примерно', 'Знаю точно и отслеживаю её'], 'delta'),
- ('Откладываете ли вы деньги?', ['Нет, не получается', 'Откладываю то, что остаётся в конце месяца', 'Да, регулярно откладываю фиксированную сумму или 10% дохода', 'У меня есть финансовый план: по нему я откладываю и инвестирую деньги под каждую цель'], 'save'),
+ ('Откладываете ли вы деньги?', ['Нет, не получается', 'Откладываю то, что остаётся в конце месяца', 'Да, регулярно откладываю фиксированную сумму (или процент от дохода)', 'У меня есть финансовый план: по нему я откладываю и инвестирую деньги под каждую цель'], 'save'),
  ('Где вы храните сбережения?', ['Наличными дома', 'На карте или текущем счёте', 'На депозитах', 'Распределяю: депозиты, брокерский счёт и другие инструменты'], 'store'),
  ('Думали ли вы, на какой капитал будете жить на пенсии?', ['Нет, рассчитываю на государственную пенсию', 'Думал(а), но не считал(а)', 'Знаю нужную сумму, но ещё не начал(а) копить', 'Знаю сумму и уже инвестирую под эту цель'], 'pension'),
  ('Есть ли у вас финансовые цели?', ['Нет, живу сегодняшним днём', 'Есть мечты, но без сумм и сроков', 'Есть цели с суммой', 'Есть цели с суммой, сроком и планом, как их достичь'], 'goals'),
@@ -778,7 +779,7 @@ TEST_TIPS = {
  'cushion': 'Соберите подушку безопасности минимум на 3–6 месяцев расходов и храните её отдельно от повседневных денег.',
  'purpose': 'Подушка безопасности нужна прежде всего, чтобы спокойно жить несколько месяцев, если вы останетесь без дохода. На отпуск и покупки лучше копить отдельно.',
  'delta': 'Посчитайте свою среднегодовую дельту — разницу между доходами и расходами за год. Это главная цифра, от которой строится вся стратегия: сколько и куда инвестировать.',
- 'save': 'Откладывайте в начале месяца, а не то, что осталось: хотя бы 10% дохода сразу после зарплаты. Следующий шаг — финансовый план, по которому вы откладываете и инвестируете под каждую цель.',
+ 'save': 'Откладывайте в начале месяца, а не то, что осталось: фиксированную сумму или процент от дохода сразу после зарплаты. Следующий шаг — финансовый план, по которому вы откладываете и инвестируете под каждую цель.',
  'store': 'Деньги на карте и наличными съедает инфляция. Сбережения стоит распределить по инструментам под ваши цели и сроки.',
  'pension': 'На государственную пенсию рассчитывать сложно. Посчитайте, какой капитал нужен, чтобы жить на доход от него, и начните инвестировать под эту цель как можно раньше.',
  'goals': 'Запишите свои финансовые цели с суммой и сроком. Без этого невозможно подобрать инструменты и понять, сколько нужно откладывать.',
@@ -861,10 +862,12 @@ TEST_CSS = r"""
 .qz-cta h3{color:#fff;font-size:24px;margin-bottom:10px}.qz-cta p{color:rgba(255,255,255,.75);margin-bottom:16px}
 .qz-cta .qz-hint{color:var(--cyan);font-size:15px;margin-bottom:24px}
 .qz-cta .btn-line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
-.test-teaser{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;background:var(--ink);color:#fff;padding:44px;border-radius:4px}
+.test-teaser{position:relative;overflow:hidden;background:#111214;color:#fff;padding:54px 48px;border-radius:4px;min-height:360px;display:flex;align-items:center}
+.test-teaser>div{max-width:56%;position:relative;z-index:1}.test-teaser .btn{margin-top:26px}
+.test-teaser::after{content:"";position:absolute;top:0;right:0;bottom:0;aspect-ratio:553/800;background:url(/img/half.jpg) right center/cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%);mask-image:linear-gradient(90deg,transparent 0,#000 45%);opacity:.9}
 .test-teaser .kicker{color:var(--cyan)}.test-teaser .kicker::before{background:var(--cyan)}
 .test-teaser h3{color:#fff;font-size:clamp(24px,2.6vw,32px);margin-bottom:8px}.test-teaser p{color:rgba(255,255,255,.72)}
-@media(max-width:760px){.test-teaser{grid-template-columns:1fr;padding:30px 24px}}
+@media(max-width:760px){.test-teaser{padding:30px 24px 260px;display:block}.test-teaser>div{max-width:none}.test-teaser::after{top:auto;height:260px;left:0;right:0;aspect-ratio:auto;background-position:right 30%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 40%);mask-image:linear-gradient(180deg,transparent 0,#000 40%)}}
 """
 CSS += TEST_CSS
 
