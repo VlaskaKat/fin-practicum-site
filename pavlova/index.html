@@ -313,8 +313,14 @@ h2{text-transform:none;font-size:clamp(30px,3.6vw,44px)}
 .mist.left::after{background:linear-gradient(270deg,var(--mc) 0%,rgba(var(--mr),.86) 35%,rgba(var(--mr),.7) 100%)}
 .dark.mist,.club.mist,.hero.mist{--mc:#1a1b1e;--mr:26,27,30}
 .light.mist{--mc:#f1f0ed;--mr:241,240,237}
-.mist.soft::before{width:50%;background-position:center 15%}
-.mist.soft::after{width:50%;backdrop-filter:none;background:linear-gradient(90deg,var(--mc) 0%,rgba(var(--mr),.55) 30%,rgba(var(--mr),.35) 100%)}
+.mist.soft::before{width:75%;background-position:75% 15%}
+.mist.soft::after{width:75%;backdrop-filter:none;background:linear-gradient(90deg,var(--mc) 0%,rgba(var(--mr),.72) 22%,rgba(var(--mr),.5) 55%,rgba(var(--mr),.3) 100%)}
+section.mist .feat a{background:rgba(38,39,43,.62)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.1)}
+section.mist .feat .f2{background:rgba(48,49,54,.58)!important}
+.mist.svc::before{width:70%;background-position:70% 0;background-size:cover}
+.mist.svc::after{width:70%;backdrop-filter:none;background:linear-gradient(90deg,var(--mc) 0%,rgba(var(--mr),.78) 25%,rgba(var(--mr),.6) 100%)}
+.mist.svc .price{background:rgba(255,255,255,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-color:rgba(255,255,255,.7)}
+.mist.svc .price.pop{border-color:var(--ink)}
 @media(min-width:861px){.mist.soft .wrap>*{max-width:58%}.mist.soft .feat{grid-template-columns:1fr 1fr}.mist.soft .feat a{min-height:340px;padding:30px}}
 @media(max-width:860px){.mist::before,.mist::after{width:100%}.mist::after{background:rgba(var(--mr),.88)}}
 
@@ -403,7 +409,7 @@ h2{text-transform:none;font-size:clamp(30px,3.6vw,44px)}
 <div class="qs fade"><div>С чего начать инвестировать, если я живу за рубежом?</div><div>Как безопасно купить первую криптовалюту и где её хранить?</div><div>Как платить налоги с инвестиций и криптовалюты в Сербии?</div><div>Какого брокера выбрать с российским паспортом?</div><div>Как вести семейный бюджет в нескольких валютах?</div><div>Хорошо зарабатываю, но всё трачу — как начать откладывать?</div><div>Как собрать подушку безопасности и защитить семью страховкой?</div><div>Как создать свою «пенсионную систему», если на госпенсию рассчитывать не приходится?</div><div>Как перевести деньги между странами, в том числе через криптовалюту?</div><div>Верна ли моя стратегия и куда двигаться дальше?</div></div>
 </div></section>
 
-<section class="light" id="services" style="padding-top:20px">
+<section class="light mist svc" id="services" style="--mist:url(/img/bg4.jpg)">
 
 <div class="wrap">
 <div class="kicker fade">Услуги и цены</div>
@@ -417,7 +423,7 @@ h2{text-transform:none;font-size:clamp(30px,3.6vw,44px)}
 <a class="btn btn-line" href="https://t.me/katerinavlaska" target="_blank" rel="noopener">Записаться</a></div><div class="price fade">
 <h3>Аудит финансов</h3><div class="val">€150</div><div class="dur">90 минут</div><p>Взгляд со стороны и письменные рекомендации.</p>
 <a class="btn btn-line" href="https://t.me/katerinavlaska" target="_blank" rel="noopener">Записаться</a></div><div class="price fade">
-<img class="ava" src="bot/bot-avatar.png" alt=""><h3>Настройка бота и бюджета</h3><div class="val">€50</div><div class="dur">личная встреча</div><p>Настроим бюджет-ассистента, статьи бюджета и валюты.</p>
+<img class="ava" src="bot/bot-avatar.png" alt=""><h3>Система личного бюджета</h3><div class="val">€50</div><div class="dur">личная встреча</div><p>Выстроим ваш личный бюджет: статьи доходов и расходов, валюты и удобный учёт в боте.</p>
 <a class="btn btn-line" href="https://t.me/katerinavlaska" target="_blank" rel="noopener">Записаться</a></div></div><h3 class="fade grp">Долгосрочная работа</h3><p class="sub fade" style="margin-bottom:26px">Когда нужен не один ответ, а система: стратегия, план и поддержка.</p>
 <div class="prices p4"><div class="price fade">
 <h3>Стратегическая сессия</h3><div class="val">€500</div><div class="dur">2 встречи</div><p>Разбор вашей ситуации и личная стратегия.</p>

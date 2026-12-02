@@ -320,8 +320,14 @@ h2{text-transform:none;font-size:clamp(30px,3.6vw,44px)}
 .mist.left::after{background:linear-gradient(270deg,var(--mc) 0%,rgba(var(--mr),.86) 35%,rgba(var(--mr),.7) 100%)}
 .dark.mist,.club.mist,.hero.mist{--mc:#1a1b1e;--mr:26,27,30}
 .light.mist{--mc:#f1f0ed;--mr:241,240,237}
-.mist.soft::before{width:50%;background-position:center 15%}
-.mist.soft::after{width:50%;backdrop-filter:none;background:linear-gradient(90deg,var(--mc) 0%,rgba(var(--mr),.55) 30%,rgba(var(--mr),.35) 100%)}
+.mist.soft::before{width:75%;background-position:75% 15%}
+.mist.soft::after{width:75%;backdrop-filter:none;background:linear-gradient(90deg,var(--mc) 0%,rgba(var(--mr),.72) 22%,rgba(var(--mr),.5) 55%,rgba(var(--mr),.3) 100%)}
+section.mist .feat a{background:rgba(38,39,43,.62)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.1)}
+section.mist .feat .f2{background:rgba(48,49,54,.58)!important}
+.mist.svc::before{width:70%;background-position:70% 0;background-size:cover}
+.mist.svc::after{width:70%;backdrop-filter:none;background:linear-gradient(90deg,var(--mc) 0%,rgba(var(--mr),.78) 25%,rgba(var(--mr),.6) 100%)}
+.mist.svc .price{background:rgba(255,255,255,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-color:rgba(255,255,255,.7)}
+.mist.svc .price.pop{border-color:var(--ink)}
 @media(min-width:861px){.mist.soft .wrap>*{max-width:58%}.mist.soft .feat{grid-template-columns:1fr 1fr}.mist.soft .feat a{min-height:340px;padding:30px}}
 @media(max-width:860px){.mist::before,.mist::after{width:100%}.mist::after{background:rgba(var(--mr),.88)}}
 """
@@ -429,7 +435,7 @@ svc_groups = [
   ('Встреча-знакомство', 'Бесплатно', '30 минут', 'Обсудим ваш запрос и подберём подходящий формат.', 'Записаться', TG, True),
   ('Консультация', '€150', '60 минут', 'Ответ на ваш конкретный вопрос.', 'Записаться', TG, False),
   ('Аудит финансов', '€150', '90 минут', 'Взгляд со стороны и письменные рекомендации.', 'Записаться', TG, False),
-  ('Настройка бота и бюджета', '€50', 'личная встреча', 'Настроим бюджет-ассистента, статьи бюджета и валюты.', 'Записаться', TG, False)]),
+  ('Система личного бюджета', '€50', 'личная встреча', 'Выстроим ваш личный бюджет: статьи доходов и расходов, валюты и удобный учёт в боте.', 'Записаться', TG, False)]),
  ('Долгосрочная работа', 'Когда нужен не один ответ, а система: стратегия, план и поддержка.', [
   ('Стратегическая сессия', '€500', '2 встречи', 'Разбор вашей ситуации и личная стратегия.', 'Записаться', TG, False),
   ('Финансовый план', 'от €1 500', '5 встреч за 2 месяца', 'Полный план, подбор инструментов и поддержка во внедрении.', 'Записаться', TG, True),
@@ -443,7 +449,7 @@ def svc_card(n, v, d, t, b, href, pop):
     ext = '' if not href.startswith('http') else ' target="_blank" rel="noopener"'
     small = ' style="font-size:24px"' if len(v) > 10 else ''
     return f'''<div class="price{' pop' if pop else ''} fade">{'<span class="lbl">Начните здесь</span>' if n == 'Встреча-знакомство' else ''}{'<span class="lbl">Максимум результата</span>' if n == 'Финансовый план' else ''}
-{'<img class="ava" src="bot/bot-avatar.png" alt="">' if n in ('Настройка бота и бюджета', 'Бюджет-ассистент') else ''}<h3>{n}</h3><div class="val"{small}>{v}</div><div class="dur">{d}</div><p>{t}</p>
+{'<img class="ava" src="bot/bot-avatar.png" alt="">' if n in ('Система личного бюджета', 'Бюджет-ассистент') else ''}<h3>{n}</h3><div class="val"{small}>{v}</div><div class="dur">{d}</div><p>{t}</p>
 <a class="btn {'btn-blue' if pop else 'btn-line'}" href="{href}"{ext}>{b}</a></div>'''
 
 svc_html = ''.join(f'''<h3 class="fade grp">{g}</h3><p class="sub fade" style="margin-bottom:26px">{gd}</p>
@@ -493,7 +499,7 @@ main_body = f'''
 <div class="qs fade">{''.join(f'<div>{q}</div>' for q in qs)}</div>
 </div></section>
 
-<section class="light" id="services" style="padding-top:20px">
+<section class="light mist svc" id="services" style="--mist:url(/img/bg4.jpg)">
 
 <div class="wrap">
 <div class="kicker fade">Услуги и цены</div>
@@ -601,7 +607,7 @@ bot_body = f'''
 <h2 class="fade" style="margin:0 auto 14px">Бот бесплатный</h2>
 <p class="sub fade" style="margin:0 auto 30px">Пользуйтесь ботом и таблицей с дашбордом бесплатно: просто откройте его в Telegram и нажмите «Старт».</p>
 <div class="hero-btns fade" style="justify-content:center;margin:0"><a class="btn btn-blue" href="{BOT}" target="_blank" rel="noopener">{TGSVG}Открыть бота</a></div>
-<p class="note fade">Если хотите, чтобы я лично помогла настроить бота, статьи бюджета и валюты, загляните в <a href="../#services">услуги и цены</a>.</p>
+<p class="note fade">Если хотите выстроить систему личного бюджета вместе со мной, загляните в <a href="../#services">услуги и цены</a>.</p>
 </div></section>
 '''
 
